@@ -1,4 +1,76 @@
 package com.hnys;
 
 public class Array {
+
+    private int[] data;
+    private int capacity = 10;
+    private int size ;
+
+    public Array() {
+        data = new int[capacity];
+    }
+
+    public void add(int value) {
+        if (size < capacity) {
+            data[size++] = value;
+        }
+    }
+
+    public int get(int index) {
+        if (index < 0 || index >= size) {
+        throw new ArrayIndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+            return data[index];
+    }
+
+    public void set(int index, int value) {
+        if (index < 0 || index >= size) {
+        throw new ArrayIndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+            data[index] = value;
+    }
+
+    public void remove(int index) {
+        if (index < 0 || index >= size) {
+            throw new ArrayIndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+        for (int i = index; i < size - 1; i++) {
+            data[i] = data[i + 1];
+        }
+        size--;
+    }
+
+    public void add(int index, int value) {
+        if (index < 0 || index > size) {
+            throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
+        }
+        if (size >= capacity) {
+            throw new IllegalStateException("Array is full");
+        }
+        for (int i = size; i > index; i--) {
+            data[i] = data[i - 1];
+        }
+        data[index] = value;
+        size++;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    @Override
+    public String toString() {
+
+        StringBuilder sb = new StringBuilder();
+        sb.append("[");
+
+        for (int i = 0; i < size; i++) {
+            sb.append(data[i]);
+            if (i < size - 1) {
+                sb.append(", ");
+            }
+        }
+        sb.append("]");
+        return sb.toString();
+    }
 }
