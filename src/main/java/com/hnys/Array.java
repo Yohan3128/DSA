@@ -54,6 +54,15 @@ public class Array {
         size++;
     }
 
+    public int find(int value) {
+        for (int i = 0; i < size; i++) {
+            if (data[i] == value) {
+                return i;
+            }
+        }
+        return -1; // Value not found
+    }
+
     public int getSize() {
         return size;
     }

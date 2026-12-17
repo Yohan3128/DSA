@@ -21,6 +21,13 @@ public class Test {
         array.add(1, 25);
         System.out.println("Size of the array after adding at index 1: " + array.getSize());
         System.out.println("Elements in the array after adding at index 1: "+ array.toString());
-        
+
+        int index = array.find(30);
+        if (index != -1) {
+            System.out.println("Element 30 found at index: " + index);
+        } else {
+            System.out.println("Element 30 not found in the array.");
+        }
+
     }
 }
