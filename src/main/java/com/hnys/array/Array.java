@@ -1,4 +1,4 @@
-package com.hnys;
+package com.hnys.array;
 
 public class Array {
 
