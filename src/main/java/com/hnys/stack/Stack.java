@@ -3,11 +3,13 @@ package com.hnys.stack;
 public class Stack {
 
     private int[] data;
-    private int top = -1;
-    private int capacity = 10;
+    private int top;
+    private int capacity;
 
     public Stack() {
+        capacity = 10;
         data = new int[capacity];
+        top = -1;
     }
 
     public void push(int value) {
