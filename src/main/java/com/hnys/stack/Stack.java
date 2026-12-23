@@ -3,41 +3,59 @@ package com.hnys.stack;
 public class Stack {
 
     private int[] data;
-    private int top;
+    private int TOP;
     private int capacity;
 
     public Stack() {
         capacity = 10;
         data = new int[capacity];
-        top = -1;
-    }
-
-    public void push(int value) {
-        if (top < capacity - 1) {
-            data[++top] = value;
-        }
-    }
-
-    public int pop() {
-        if (top >= 0) {
-            return data[top--];
-        }
-        throw new IllegalStateException("Stack is empty");
-    }
-
-    public int peek() {
-        if (top >= 0) {
-            return data[top];
-        }
-        throw new IllegalStateException("Stack is empty");
+        TOP = -1;
     }
 
     public boolean isEmpty() {
-        return top == -1;
+        return TOP == -1;
+    }
+
+    public boolean isFull() {
+        return TOP == capacity - 1;
+    }
+
+    public void push(int value) {
+        if (isFull()) {
+//            throw new IllegalStateException("Stack is full");
+            resize();
+        }
+        data[++TOP] = value;
+    }
+
+    public int pop() {
+        if (isEmpty()) {
+        throw new IllegalStateException("Stack is empty");
+        }
+        int value = data[TOP--];
+        return value;
+    }
+
+    public int peek() {
+        if (isEmpty()) {
+            throw new IllegalStateException("Stack is empty");
+        }
+        return data[TOP];
+    }
+
+    private void resize() {
+        capacity *= 2;
+        int[] newData = new int[capacity];
+
+
+        for (int i = 0; i <= TOP; i++) {
+            newData[i] = data[i];
+        }
+        data = newData;
     }
 
     public int getSize() {
-        return top + 1;
+        return TOP + 1;
     }
 
 
