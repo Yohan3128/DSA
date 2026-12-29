@@ -71,27 +71,29 @@ public class SinglyLinkedList {
             throw new IndexOutOfBoundsException("Index: " + index + ", Size: " + size);
         }
         if (index == 0) {
-            head = head.next;
-        } else {
-            Node current = head;
-            for (int i = 0; i < index - 1; i++) {
-                current = current.next;
-            }
-            current.next = current.next.next;
+            removeFirst();
+            return;
         }
+        Node current = head;
+        for (int i = 0; i < index - 1; i++) {
+            current = current.next;
+        }
+        current.next = current.next.next;
+
         size--;
     }
 
     public void removeFirst() {
-        if (head != null) {
-            head = head.next;
-            size--;
+        if (head == null) {
+            throw new IndexOutOfBoundsException("List is empty");
         }
+        head = head.next;
+        size--;
     }
 
     public void removeLast() {
         if (head == null) {
-            return;
+            throw new IndexOutOfBoundsException("List is empty");
         }
         if (head.next == null) {
             head = null;
@@ -114,6 +116,14 @@ public class SinglyLinkedList {
             current = current.next;
         }
         return false;
+    }
+
+    public int getSize() {
+        return size;
+    }
+
+    public boolean isEmpty() {
+        return head == null;
     }
 
     @Override
