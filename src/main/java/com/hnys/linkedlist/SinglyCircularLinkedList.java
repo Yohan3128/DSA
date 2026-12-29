@@ -1,6 +1,8 @@
 package com.hnys.linkedlist;
 
-public class SimplyCircularLinkedList<T> {
+import java.util.Objects;
+
+public class SinglyCircularLinkedList<T> {
 
     private Node head;
     private Node tail;
@@ -118,6 +120,26 @@ public class SimplyCircularLinkedList<T> {
             tail.next = head; // Maintain circularity
         }
         size--;
+    }
+
+    public boolean contains(T value) {
+
+        if (head == null) {
+            return false;
+        }
+
+        Node current = head;
+
+        do {
+            if (Objects.equals(current.data, value)) {
+                return true;
+            }
+
+            current = current.next;
+
+        } while (current != head);
+
+        return false;
     }
 
     private class Node {
