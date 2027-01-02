@@ -3,8 +3,24 @@ package com.hnys.tree;
 public class Test {
 
     public static void main(String[] args) {
-        BinaryTree tree = new BinaryTree<>();
+        BinaryTree<Integer> tree = new BinaryTree<>();
 
         tree.insert(1);
+        tree.insert(2);
+        tree.insert(3);
+        tree.insert(4);
+        tree.insert(5);
+
+        tree.inOrder(); // 2 4 5 3 1
+        tree.preOrder(); // 1 2 3 4 5
+        tree.postOrder(); // 5 4 3 2 1
+
+        System.out.println("Size: " + tree.size()); // 5
+        System.out.println("Is Empty: " + tree.isEmpty()); // false
+        System.out.println("Height: " + tree.height()); // 3
+
+        System.out.println("Contains 3: " + tree.search(3)); // true
+        System.out.println("Contains 6: " + tree.search(6)); // false
+
     }
 }
