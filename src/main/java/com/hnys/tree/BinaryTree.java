@@ -1,68 +1,37 @@
 package com.hnys.tree;
 
-public class BinaryTree {
-    Node root;
+public class BinaryTree<T> {
 
-    public void add(int value) {
+    Node<T> root;
 
-        Node node = new Node(value);
-
-        if (root == null) {
-            root = node;
-            return;
-        }
-
-        Node current = root;
-        while (current.left != null) {
-            current = current.left;
-        }
-        current.left = node;
+    public void insert(T value) {
+        root = insert(root, value, 0);
     }
 
-
-    public void printForward() {
-
-        Node current = root;
-
-        System.out.print("[");
-
-        while (current != null) {
-            System.out.print(current.data);
-
-            if (current.left != null) {
-                System.out.print(", ");
-            }
-
-            current = current.left;
-        }
-        System.out.println("]");
-    }
-
-    public void printForward(Node node){
+    private Node<T> insert(Node<T> node, T value, int level) {
         if (node == null) {
-            return;
+            return new Node<>(value);
         }
 
-        System.out.print(node.data + " ");
-        printForward(node.left);
-    }
-
-    public void printReverse(Node node) {
-        if (node == null) {
-            return;
+        if (level % 2 == 0) {
+            System.out.println("Moving left at level " + level + " for value: " + value);
+            node.left = insert(node.left, value, level + 1);
+        } else {
+            System.out.println("Moving right at level " + level + " for value: " + value);
+            node.right = insert(node.right, value, level + 1);
         }
 
-        printReverse(node.left);
-        System.out.print(node.data + " ");
+        return node;
     }
-}
 
-class Node {
-    int data;
-    Node left;
-    Node right;
 
-    public Node(int data) {
-        this.data = data;
+    public class Node<T> {
+        private T data;
+        private Node<T> left;
+        private Node<T> right;
+
+        public Node(T data) {
+            this.data = data;
+        }
     }
 }
